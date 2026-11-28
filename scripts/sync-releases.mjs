@@ -11,6 +11,16 @@ const ORG = 'cross-toolchains';
 
 const GROUPS = [
 	{
+		title: 'xtarget',
+		repo: 'xtarget',
+		crates: [
+			{
+				name: 'xtarget',
+				desc: 'Cross-toolchain target triple normalization and metadata mapping library and CLI.',
+			},
+		],
+	},
+	{
 		title: 'xsysroot',
 		repo: 'xsysroot',
 		crates: [
@@ -20,6 +30,7 @@ const GROUPS = [
 			{ name: 'xios', desc: 'iOS device & simulator SDK sysroot extractor.' },
 			{ name: 'xdroid', desc: 'Android NDK sysroot + per-ABI LLVM runtime bundler.' },
 			{ name: 'xohos', desc: 'OpenHarmony NDK sysroot + per-ABI LLVM runtime bundler.' },
+			{ name: 'xwindows', desc: 'Windows MSVC & MinGW/UCRT sysroot fetcher and Clang wrapper.' },
 			{ name: 'xsysroot-core', desc: 'Shared archive, symlink, and wrapper utilities for xsysroot.' },
 		],
 	},

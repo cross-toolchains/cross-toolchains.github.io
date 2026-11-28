@@ -1,5 +1,15 @@
 [
   {
+    "label": "xtarget",
+    "collapsed": true,
+    "items": [
+      {
+        "label": "xtarget",
+        "slug": "releases/xtarget/xtarget"
+      }
+    ]
+  },
+  {
     "label": "xsysroot",
     "collapsed": true,
     "items": [
@@ -26,6 +36,10 @@
       {
         "label": "xohos",
         "slug": "releases/xsysroot/xohos"
+      },
+      {
+        "label": "xwindows",
+        "slug": "releases/xsysroot/xwindows"
       },
       {
         "label": "xsysroot-core",
