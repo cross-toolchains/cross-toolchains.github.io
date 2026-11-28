@@ -159,6 +159,76 @@ function renderCard({ name, desc, badge, date, href }) {
 	].join('\n');
 }
 
+function minorGroup(ver) {
+	const parts = String(ver).replace(/^v/, '').split('.');
+	if (parts.length >= 2) return `${parts[0]}.${parts[1]}.x`;
+	return `${parts[0] || '0'}.x`;
+}
+
+const ICON_GITHUB = `<svg viewBox="0 0 16 16" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>`;
+const ICON_CRATES = `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>`;
+const ICON_DOCS = `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>`;
+
+function renderCrateHeader(crateName, repo, desc) {
+	return [
+		`<div class="xt-rel-meta not-content">`,
+		`  <div class="xt-rel-links">`,
+		`    <a href="https://github.com/${ORG}/${repo}" target="_blank" rel="noopener noreferrer">${ICON_GITHUB}<span>GitHub</span></a>`,
+		`    <a href="https://crates.io/crates/${crateName}" target="_blank" rel="noopener noreferrer">${ICON_CRATES}<span>crates.io</span></a>`,
+		`    <a href="https://docs.rs/${crateName}" target="_blank" rel="noopener noreferrer">${ICON_DOCS}<span>docs.rs</span></a>`,
+		`  </div>`,
+		`  <a class="xt-rel-changelog" href="https://github.com/${ORG}/${repo}/releases" target="_blank" rel="noopener noreferrer">Full changelog</a>`,
+		`</div>`,
+		'',
+		`<p class="xt-rel-summary">${escapeHtml(desc)}</p>`,
+		'',
+	].join('\n');
+}
+
+function renderCrateVersions(c, versions, ghByVersion) {
+	const byMinor = new Map();
+	for (const v of versions) {
+		const minor = minorGroup(v.num);
+		if (!byMinor.has(minor)) byMinor.set(minor, []);
+		byMinor.get(minor).push(v);
+	}
+
+	const blocks = [];
+	for (const [minor, list] of byMinor.entries()) {
+		blocks.push(`## ${minor}`, '');
+		for (const v of list) {
+			const gh = ghByVersion.get(v.num) || ghByVersion.get(`${c.name}-v${v.num}`);
+			const kicker = gh ? 'RELEASE NOTES' : 'OVERVIEW';
+			const body = gh
+				? escapeMdxBody(gh.body)
+				: [
+						v.num === '0.1.0'
+							? `- Initial release of \`${c.name}\` — ${c.desc}`
+							: `- Released \`${c.name} v${v.num}\`.`,
+						`- Published to [crates.io](https://crates.io/crates/${c.name}/${v.num}) and [docs.rs](https://docs.rs/${c.name}/${v.num}).`,
+					].join('\n');
+
+			blocks.push(
+				`<div class="xt-rel-ver-row">`,
+				'',
+				`### ${v.num}`,
+				'',
+				`<span class="xt-rel-ver-date">${escapeHtml(v.date)}</span>`,
+				`</div>`,
+				'',
+				`<div class="xt-rel-body">`,
+				`<div class="xt-rel-kicker">${kicker}</div>`,
+				'',
+				body,
+				'',
+				`</div>`,
+				'',
+			);
+		}
+	}
+	return blocks;
+}
+
 async function main() {
 	await mkdir(RELEASES_DIR, { recursive: true });
 	await mkdir(path.dirname(SIDEBAR_JSON), { recursive: true });
@@ -206,30 +276,7 @@ async function main() {
 			const slug = `releases/${group.repo}/${slugPart}`;
 			const href = `/${slug}/`;
 
-			const versionSections = info.versions.map((v) => {
-				const gh = ghByVersion.get(v.num) || ghByVersion.get(`${c.name}-v${v.num}`);
-				const heading = `## v${v.num} (${v.date})`;
-				if (gh) {
-					return [
-						heading,
-						'',
-						`[GitHub Release](${gh.html_url}) · [crates.io](https://crates.io/crates/${c.name}/${v.num})`,
-						'',
-						escapeMdxBody(gh.body),
-						'',
-					].join('\n');
-				}
-				return [
-					heading,
-					'',
-					`Published to [crates.io](https://crates.io/crates/${c.name}/${v.num}) · [docs.rs](https://docs.rs/${c.name}/${v.num})`,
-					'',
-					v.num === '0.1.0'
-						? `Initial release of \`${c.name}\` — ${c.desc}`
-						: `Released \`${c.name} v${v.num}\`.`,
-					'',
-				].join('\n');
-			});
+			const versionSections = renderCrateVersions(c, info.versions, ghByVersion);
 
 			const mdx = [
 				'---',
@@ -238,15 +285,12 @@ async function main() {
 				'editUrl: false',
 				'---',
 				'',
-				`${c.desc}`,
+				'<div class="xt-rel-page">',
 				'',
-				`**Latest:** \`${info.version}\` (${info.date}) · [crates.io](https://crates.io/crates/${c.name}) · [docs.rs](https://docs.rs/${c.name}) · [GitHub](https://github.com/${ORG}/${group.repo})`,
-				'',
-				'```sh',
-				`cargo install ${c.name}`,
-				'```',
-				'',
+				renderCrateHeader(c.name, group.repo, c.desc),
 				...versionSections,
+				'</div>',
+				'',
 			].join('\n');
 
 			await writeFile(path.join(repoDir, `${slugPart}.mdx`), mdx, 'utf8');

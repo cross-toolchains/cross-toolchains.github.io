@@ -450,6 +450,113 @@
 	color: var(--sl-color-gray-3);
 }
 
+/* Tauri-inspired individual crate release log page */
+.xt-rel-meta {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 0.75rem 1.25rem;
+	padding-top: 0.25rem;
+	margin-bottom: 1.1rem;
+}
+
+.xt-rel-links {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 1.15rem;
+}
+
+.xt-rel-links a,
+.xt-rel-changelog {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.38rem;
+	font-size: 0.88rem;
+	font-weight: 600;
+	color: var(--sl-color-text-accent);
+	text-decoration: none;
+}
+
+.xt-rel-links a:hover,
+.xt-rel-changelog:hover {
+	text-decoration: underline;
+}
+
+.xt-rel-summary {
+	margin: 0 0 2rem !important;
+	color: var(--sl-color-gray-2);
+	font-size: 0.96rem;
+	line-height: 1.6;
+}
+
+.xt-rel-page .sl-heading-wrapper.level-h2 {
+	display: inline-flex;
+	align-items: center;
+	margin: 1.75rem 0 1.1rem !important;
+}
+
+.xt-rel-page .sl-heading-wrapper.level-h2 h2 {
+	margin: 0 !important;
+	padding: 0.16rem 0.62rem;
+	font-family: var(--sl-font-mono);
+	font-size: 0.78rem !important;
+	font-weight: 600;
+	line-height: 1.45;
+	border-radius: 0.42rem;
+	border: 1px solid var(--sl-color-hairline);
+	background: var(--sl-color-bg-nav);
+	color: var(--sl-color-gray-2);
+}
+
+.xt-rel-ver-row {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 1rem;
+	margin-top: 1.35rem;
+	margin-bottom: 0.75rem;
+}
+
+.xt-rel-ver-row .sl-heading-wrapper.level-h3 {
+	margin: 0 !important;
+}
+
+.xt-rel-ver-row h3 {
+	margin: 0 !important;
+	font-size: 1.45rem !important;
+	font-weight: 700;
+	letter-spacing: -0.02em;
+	color: var(--sl-color-white);
+}
+
+.xt-rel-ver-date {
+	font-size: 0.84rem;
+	color: var(--sl-color-gray-3);
+	white-space: nowrap;
+}
+
+.xt-rel-body {
+	border-left: 2px solid var(--sl-color-gray-5);
+	padding: 0.15rem 0 0.25rem 1.25rem;
+	margin: 0.5rem 0 2.25rem 0.1rem;
+}
+
+.xt-rel-kicker {
+	font-size: 0.72rem;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--sl-color-gray-2);
+	margin-bottom: 0.55rem;
+}
+
+.xt-rel-body ul {
+	margin-top: 0.35rem;
+	margin-bottom: 0.5rem;
+}
+
 /* Tables polish */
 table {
 	font-size: 0.88rem;
