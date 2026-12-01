@@ -12,7 +12,20 @@ description: 面向 LLVM（xllvm）与交叉 GCC（xgcc）的便携宿主机编�
 | Crate | 编译器 | 上游来源 |
 |---|---|---|
 | **`xllvm`** | 多目标 `clang` + `lld` + LLVM binutils | [cross-toolchains/llvm-slim](https://github.com/cross-toolchains/llvm-slim)<br />[mirrors.edge.kernel.org](https://mirrors.edge.kernel.org/pub/tools/llvm/files/) |
-| **`xgcc`** | MinGW-w64（`*-pc-windows-gnu`）与裸机（`arm-none-eabi`、`riscv-none-elf`） | [xpack-dev-tools/mingw-w64-gcc-xpack](https://github.com/xpack-dev-tools/mingw-w64-gcc-xpack)<br />[xpack-dev-tools/arm-none-eabi-gcc-xpack](https://github.com/xpack-dev-tools/arm-none-eabi-gcc-xpack)<br />[xpack-dev-tools/riscv-none-elf-gcc-xpack](https://github.com/xpack-dev-tools/riscv-none-elf-gcc-xpack)<br />[arm/gnu-toolchain-for-windows-on-arm64](https://github.com/arm/gnu-toolchain-for-windows-on-arm64) |
+| **`xgcc`** | Linux（`gnu` / `musl`）、Windows MinGW-w64（`*-pc-windows-gnu`）与裸机（`arm-none-eabi`、`aarch64-none-elf`、`riscv-none-elf`、`xtensa-esp-elf`） | [cross-tools/gnu-cross](https://github.com/cross-tools/gnu-cross) & [cross-tools/musl-cross](https://github.com/cross-tools/musl-cross)<br />[messense/homebrew-macos-cross-toolchains](https://github.com/messense/homebrew-macos-cross-toolchains)<br />[Arm GNU Toolchain](https://developer.arm.com/downloads/-/arm-gnu-toolchain-downloads)<br />[xpack-dev-tools/\*-gcc-xpack](https://github.com/xpack-dev-tools)<br />[espressif/crosstool-NG](https://github.com/espressif/crosstool-NG) |
+
+查看完整的 **[Target × Host 支持矩阵](https://github.com/cross-toolchains/xcompiler/blob/main/docs/target-matrix.md)**，了解 `xllvm` 与 `xgcc` 在全部 6 个宿主机平台上的精确覆盖情况。
+
+## 四模式调度策略
+
+`xllvm` 与 `xgcc` 默认均为严格模式（不开启 `--fallback`），`xcompiler` 调度层提供 4 种显式策略：
+
+| 模式 | CLI | 行为 |
+|---|---|---|
+| **严格 LLVM**（默认） | `--backend llvm` | 仅使用 `xllvm`，不支持则直接报错 |
+| **严格 GCC** | `--backend gcc` | 仅使用 `xgcc`，当前宿主无预编译包则直接报错 |
+| **LLVM 优先，回退 GCC** | `--backend llvm --fallback` | 优先 `xllvm`，不支持时回退 `xgcc`（如 `xtensa-esp-elf`） |
+| **GCC 优先，回退 LLVM** | `--backend gcc --fallback` | 优先 `xgcc`，当前宿主缺失时回退 `xllvm`（如 Windows → `x86_64-unknown-linux-gnu`） |
 
 ## 快速使用
 
@@ -22,6 +35,9 @@ cargo install xcompiler
 # 检查宿主机与托管编译器状态
 xcompiler doctor
 
+# 打印实时 Target x Host 支持矩阵
+xcompiler matrix
+
 # 安装便携精简 LLVM 并直接编译
 xcompiler install llvm 23.1.6
 eval "$(xllvm env --managed)"
@@ -30,4 +46,8 @@ clang hello.c -o hello
 # 或使用 xgcc 直接交叉编译 Windows 可执行程序
 xcompiler install gcc --target x86_64-pc-windows-gnu
 "$(xgcc path --target x86_64-pc-windows-gnu)" hello.c -o hello.exe
+
+# 按四模式策略显式解析后端
+xcompiler resolve --target x86_64-unknown-linux-gnu --backend gcc --fallback
+xcompiler resolve --target xtensa-esp-elf --backend llvm --fallback
 ```

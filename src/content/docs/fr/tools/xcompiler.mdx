@@ -12,7 +12,20 @@ description: Gestionnaire de compilateurs hôtes portables pour LLVM (xllvm) et 
 | Crate | Compilateur | Sources en amont |
 |---|---|---|
 | **`xllvm`** | `clang` + `lld` + binutils LLVM multi-cibles | [cross-toolchains/llvm-slim](https://github.com/cross-toolchains/llvm-slim)<br />[mirrors.edge.kernel.org](https://mirrors.edge.kernel.org/pub/tools/llvm/files/) |
-| **`xgcc`** | MinGW-w64 (`*-pc-windows-gnu`) et bare-metal (`arm-none-eabi`, `riscv-none-elf`) | [xpack-dev-tools/mingw-w64-gcc-xpack](https://github.com/xpack-dev-tools/mingw-w64-gcc-xpack)<br />[xpack-dev-tools/arm-none-eabi-gcc-xpack](https://github.com/xpack-dev-tools/arm-none-eabi-gcc-xpack)<br />[xpack-dev-tools/riscv-none-elf-gcc-xpack](https://github.com/xpack-dev-tools/riscv-none-elf-gcc-xpack)<br />[arm/gnu-toolchain-for-windows-on-arm64](https://github.com/arm/gnu-toolchain-for-windows-on-arm64) |
+| **`xgcc`** | Linux (`gnu` / `musl`), Windows MinGW-w64 (`*-pc-windows-gnu`) et bare-metal (`arm-none-eabi`, `aarch64-none-elf`, `riscv-none-elf`, `xtensa-esp-elf`) | [cross-tools/gnu-cross](https://github.com/cross-tools/gnu-cross) & [cross-tools/musl-cross](https://github.com/cross-tools/musl-cross)<br />[messense/homebrew-macos-cross-toolchains](https://github.com/messense/homebrew-macos-cross-toolchains)<br />[Arm GNU Toolchain](https://developer.arm.com/downloads/-/arm-gnu-toolchain-downloads)<br />[xpack-dev-tools/\*-gcc-xpack](https://github.com/xpack-dev-tools)<br />[espressif/crosstool-NG](https://github.com/espressif/crosstool-NG) |
+
+Consultez la **[matrice de support Target × Host](https://github.com/cross-toolchains/xcompiler/blob/main/docs/target-matrix.md)** complète pour la couverture exacte de `xllvm` et `xgcc` sur les 6 hôtes.
+
+## Politique de répartition à 4 modes
+
+`xllvm` et `xgcc` sont tous deux stricts par défaut (`--fallback` désactivé). Le répartiteur `xcompiler` prend en charge 4 modes explicites :
+
+| Mode | CLI | Comportement |
+|---|---|---|
+| **LLVM strict** *(par défaut)* | `--backend llvm` | Utilise `xllvm` ; échoue si non pris en charge |
+| **GCC strict** | `--backend gcc` | Utilise `xgcc` ; échoue si aucun GCC précompilé n'existe sur l'hôte courant |
+| **LLVM d'abord, repli GCC** | `--backend llvm --fallback` | Préfère `xllvm` ; bascule vers `xgcc` si nécessaire (ex. `xtensa-esp-elf`) |
+| **GCC d'abord, repli LLVM** | `--backend gcc --fallback` | Préfère `xgcc` ; bascule vers `xllvm` si nécessaire (ex. Windows → `x86_64-unknown-linux-gnu`) |
 
 ## Utilisation rapide
 
@@ -22,6 +35,9 @@ cargo install xcompiler
 # Vérifier l'état des compilateurs hôtes et gérés
 xcompiler doctor
 
+# Afficher la matrice Target x Host en direct
+xcompiler matrix
+
 # Installer LLVM slim portable (~26 Mio) et compiler directement
 xcompiler install llvm 23.1.6
 eval "$(xllvm env --managed)"
@@ -30,4 +46,8 @@ clang hello.c -o hello
 # Ou compiler en croisé un binaire Windows avec xgcc
 xcompiler install gcc --target x86_64-pc-windows-gnu
 "$(xgcc path --target x86_64-pc-windows-gnu)" hello.c -o hello.exe
+
+# Résoudre un backend avec contrôle explicite du repli
+xcompiler resolve --target x86_64-unknown-linux-gnu --backend gcc --fallback
+xcompiler resolve --target xtensa-esp-elf --backend llvm --fallback
 ```

@@ -12,7 +12,20 @@ description: LLVM（xllvm）およびクロスGCC（xgcc）向けのポータブ
 | クレート | コンパイラ | アップストリームソース |
 |---|---|---|
 | **`xllvm`** | マルチターゲット `clang` + `lld` + LLVM binutils | [cross-toolchains/llvm-slim](https://github.com/cross-toolchains/llvm-slim)<br />[mirrors.edge.kernel.org](https://mirrors.edge.kernel.org/pub/tools/llvm/files/) |
-| **`xgcc`** | MinGW-w64（`*-pc-windows-gnu`）およびベアメタル（`arm-none-eabi`, `riscv-none-elf`） | [xpack-dev-tools/mingw-w64-gcc-xpack](https://github.com/xpack-dev-tools/mingw-w64-gcc-xpack)<br />[xpack-dev-tools/arm-none-eabi-gcc-xpack](https://github.com/xpack-dev-tools/arm-none-eabi-gcc-xpack)<br />[xpack-dev-tools/riscv-none-elf-gcc-xpack](https://github.com/xpack-dev-tools/riscv-none-elf-gcc-xpack)<br />[arm/gnu-toolchain-for-windows-on-arm64](https://github.com/arm/gnu-toolchain-for-windows-on-arm64) |
+| **`xgcc`** | Linux（`gnu` / `musl`）、MinGW-w64（`*-pc-windows-gnu`）、ベアメタル（`arm-none-eabi`, `aarch64-none-elf`, `riscv-none-elf`, `xtensa-esp-elf`） | [cross-tools/gnu-cross](https://github.com/cross-tools/gnu-cross) & [cross-tools/musl-cross](https://github.com/cross-tools/musl-cross)<br />[messense/homebrew-macos-cross-toolchains](https://github.com/messense/homebrew-macos-cross-toolchains)<br />[Arm GNU Toolchain](https://developer.arm.com/downloads/-/arm-gnu-toolchain-downloads)<br />[xpack-dev-tools/\*-gcc-xpack](https://github.com/xpack-dev-tools)<br />[espressif/crosstool-NG](https://github.com/espressif/crosstool-NG) |
+
+全6ホストにおける `xllvm` と `xgcc` の正確な対応状況は **[Target × Host サポートマトリクス](https://github.com/cross-toolchains/xcompiler/blob/main/docs/target-matrix.md)** を参照してください。
+
+## 4モード・ディスパッチポリシー
+
+`xllvm` と `xgcc` はデフォルトで厳格モード（`--fallback` 無効）です。`xcompiler` ディスパッチャは4つの明示的なモードをサポートします：
+
+| モード | CLI | 動作 |
+|---|---|---|
+| **Strict LLVM**（デフォルト） | `--backend llvm` | `xllvm` のみ使用し、非対応ならエラー |
+| **Strict GCC** | `--backend gcc` | `xgcc` のみ使用し、現在のホスト向けビルドがなければエラー |
+| **LLVM優先・GCCフォールバック** | `--backend llvm --fallback` | `xllvm` を優先し、非対応ターゲットは `xgcc` へフォールバック（例: `xtensa-esp-elf`） |
+| **GCC優先・LLVMフォールバック** | `--backend gcc --fallback` | `xgcc` を優先し、現在のホストにない場合は `xllvm` へフォールバック（例: Windows → `x86_64-unknown-linux-gnu`） |
 
 ## クイック使用例
 
@@ -22,6 +35,9 @@ cargo install xcompiler
 # ホスト環境と管理下コンパイラの状態を確認
 xcompiler doctor
 
+# 最新の Target x Host サポートマトリクスを表示
+xcompiler matrix
+
 # ポータブルなスリムLLVM（約26 MiB）をインストールして直接コンパイル
 xcompiler install llvm 23.1.6
 eval "$(xllvm env --managed)"
@@ -30,4 +46,8 @@ clang hello.c -o hello
 # またはxgccでWindowsバイナリをクロスコンパイル
 xcompiler install gcc --target x86_64-pc-windows-gnu
 "$(xgcc path --target x86_64-pc-windows-gnu)" hello.c -o hello.exe
+
+# 明示的なフォールバック制御でバックエンドを解決
+xcompiler resolve --target x86_64-unknown-linux-gnu --backend gcc --fallback
+xcompiler resolve --target xtensa-esp-elf --backend llvm --fallback
 ```
