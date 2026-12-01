@@ -136,22 +136,65 @@ export default defineConfig({
 							{
 								label: 'Sysroots',
 								translations: { 'zh-CN': '目标 Sysroots' },
-								collapsed: true,
+								collapsed: false,
 								items: [
 									{
 										label: 'xsysroot',
 										slug: 'tools/xsysroot',
+									},
+									{
+										label: 'xlinux',
+										slug: 'tools/xlinux',
+									},
+									{
+										label: 'xmac',
+										slug: 'tools/xmac',
+									},
+									{
+										label: 'xios',
+										slug: 'tools/xios',
+									},
+									{
+										label: 'xdroid',
+										slug: 'tools/xdroid',
+									},
+									{
+										label: 'xohos',
+										slug: 'tools/xohos',
+									},
+									{
+										label: 'xwindows',
+										slug: 'tools/xwindows',
 									},
 								],
 							},
 							{
 								label: 'Compilers',
 								translations: { 'zh-CN': '便携编译器' },
-								collapsed: true,
+								collapsed: false,
 								items: [
 									{
 										label: 'xcompiler',
 										slug: 'tools/xcompiler',
+									},
+									{
+										label: 'xllvm',
+										slug: 'tools/xllvm',
+									},
+									{
+										label: 'xgcc',
+										slug: 'tools/xgcc',
+									},
+									{
+										label: 'Target Matrix',
+										translations: {
+											'zh-CN': '目标支持矩阵',
+											ja: 'ターゲット対応表',
+											de: 'Ziel-Matrix',
+											fr: 'Matrice des cibles',
+											es: 'Matriz de destinos',
+										},
+										slug: 'tools/target-matrix',
 									},
 									{
 										label: 'llvm-slim',
