@@ -38,7 +38,7 @@ description: Die 4-Schichten-Artefakt-Architektur für Bibliotheken, ausführbar
 
 | Tool | Rolle | Umfang |
 |---|---|---|
-| **`xsysroot`** | Ziel-Sysroot- & SDK-Manager | `xlinux`, `xmac`, `xios`, `xdroid`, `xohos` (+ Upstream `xwin` für Windows MSVC) |
+| **`xsysroot`** | Ziel-Sysroot- & SDK-Manager | `xlinux`, `xmac`, `xios`, `xdroid`, `xohos`, `xwindows` (MSVC & MinGW/UCRT) |
 | **`xcompiler`** | Portabler Host-Compiler-Manager | `xllvm` (`llvm-slim` Multi-Target-Clang + LLD) & `xgcc` (MinGW / Bare-Metal-GCC) |
 | **`xforge`** | Zero-Docker-Cross-Build-Orchestrator | Steuert `xcompiler` + `xsysroot` zum Bau von **Schichten 1 & 2** (inkl. `lipo` / `strip`) |
 | **`xsign`** | Plattformübergreifende Pure-Rust-Code-Signierung | Apple-, Windows-, Android- und OpenHarmony-Signierung über **Schichten 1–4** |

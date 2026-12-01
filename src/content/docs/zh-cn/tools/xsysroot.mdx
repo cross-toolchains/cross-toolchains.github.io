@@ -16,7 +16,7 @@ description: 面向 Linux、macOS、iOS、Android 与 OpenHarmony 的零 Docker 
 | `xios` | iOS（真机 & 模拟器） | 支持直接 `--from <iPhoneOS*.sdk>` 或从 Xcode 提取 |
 | `xdroid` | Android（`arm64-v8a`、`armeabi-v7a`、`x86_64`） | 内置各 ABI 独立 LLVM 运行时库，开箱即链接无需黑魔法 |
 | `xohos` | OpenHarmony（`aarch64`、`armv7`、`x86_64`） | 覆盖全部 Rust Tier-2 鸿蒙目标，自动配好运行时与 `resource-dir` |
-| `xwin` *（上游）* | Windows MSVC | 与 [Jake-Shadle/xwin](https://github.com/Jake-Shadle/xwin) 无缝配合 |
+| `xwindows` | Windows（`MSVC` & `MinGW/UCRT`） | 统一支持 MSVC CRT + Windows SDK（改编自 [xwin](https://github.com/Jake-Shadle/xwin)）与 [llvm-mingw](https://github.com/mstorsjo/llvm-mingw) HTTP `Range` 精简 Sysroot |
 
 ## 快速使用
 

@@ -38,7 +38,7 @@ description: ライブラリ、実行可能ファイル、パッケージ、ア�
 
 | ツール | 役割 | 対象範囲 |
 |---|---|---|
-| **`xsysroot`** | ターゲットsysroot／SDKマネージャー | `xlinux`、`xmac`、`xios`、`xdroid`、`xohos`（+ Windows MSVC向けにアップストリームの `xwin`） |
+| **`xsysroot`** | ターゲットsysroot／SDKマネージャー | `xlinux`、`xmac`、`xios`、`xdroid`、`xohos`、`xwindows`（MSVC & MinGW/UCRT） |
 | **`xcompiler`** | ポータブルホストコンパイラマネージャー | `xllvm`（`llvm-slim` マルチターゲットClang + LLD）および `xgcc`（MinGW／ベアメタルGCC） |
 | **`xforge`** | Docker不要のクロスビルドオーケストレーター | `xcompiler` + `xsysroot` を制御し、**レイヤー1・2**をビルド（`lipo` / `strip` を含む） |
 | **`xsign`** | 純Rust製クロスプラットフォームコード署名 | **レイヤー1〜4**にわたるApple、Windows、Android、OpenHarmony向け署名 |

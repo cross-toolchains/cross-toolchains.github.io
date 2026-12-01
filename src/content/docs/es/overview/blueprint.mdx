@@ -38,7 +38,7 @@ description: La arquitectura de artefactos en 4 capas a través de bibliotecas, 
 
 | Herramienta | Rol | Alcance |
 |---|---|---|
-| **`xsysroot`** | Gestor de sysroots / SDKs de destino | `xlinux`, `xmac`, `xios`, `xdroid`, `xohos` (+ `xwin` oficial para Windows MSVC) |
+| **`xsysroot`** | Gestor de sysroots / SDKs de destino | `xlinux`, `xmac`, `xios`, `xdroid`, `xohos`, `xwindows` (MSVC y MinGW/UCRT) |
 | **`xcompiler`** | Gestor de compiladores portátiles para el host | `xllvm` (`llvm-slim` Clang + LLD multidestino) y `xgcc` (MinGW / GCC bare-metal) |
 | **`xforge`** | Orquestador de compilación cruzada sin Docker | Dirige `xcompiler` + `xsysroot` para compilar las **Capas 1 y 2** (incluyendo `lipo` / `strip`) |
 | **`xsign`** | Firma de código multiplataforma en Rust puro | Firma para Apple, Windows, Android y OpenHarmony en las **Capas 1–4** |

@@ -38,7 +38,7 @@ description: L'architecture d'artefacts en 4 couches couvrant bibliothèques, ex
 
 | Outil | Rôle | Périmètre |
 |---|---|---|
-| **`xsysroot`** | Gestionnaire de sysroot / SDK cible | `xlinux`, `xmac`, `xios`, `xdroid`, `xohos` (+ `xwin` en amont pour Windows MSVC) |
+| **`xsysroot`** | Gestionnaire de sysroot / SDK cible | `xlinux`, `xmac`, `xios`, `xdroid`, `xohos`, `xwindows` (MSVC & MinGW/UCRT) |
 | **`xcompiler`** | Gestionnaire de compilateurs hôtes portables | `xllvm` (`llvm-slim` Clang + LLD multi-cibles) et `xgcc` (MinGW / GCC bare-metal) |
 | **`xforge`** | Orchestrateur de compilation croisée sans Docker | Pilote `xcompiler` + `xsysroot` pour produire les **Couches 1 et 2** (incluant `lipo` / `strip`) |
 | **`xsign`** | Signature de code multiplateforme en pur Rust | Signature Apple, Windows, Android et OpenHarmony sur les **Couches 1 à 4** |

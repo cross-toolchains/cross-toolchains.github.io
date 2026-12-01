@@ -38,7 +38,7 @@ description: 覆盖静态/动态库、可执行程序、软件包与应用包的
 
 | 工具 | 定位 | 负责范围 |
 |---|---|---|
-| **`xsysroot`** | 目标平台 Sysroot / SDK 管理 | `xlinux`、`xmac`、`xios`、`xdroid`、`xohos`（+ 上游 `xwin` 支持 Windows MSVC） |
+| **`xsysroot`** | 目标平台 Sysroot / SDK 管理 | `xlinux`、`xmac`、`xios`、`xdroid`、`xohos`、`xwindows`（MSVC & MinGW/UCRT） |
 | **`xcompiler`** | 宿主机便携编译器管理 | `xllvm`（对接 `llvm-slim` 多目标 Clang + LLD）与 `xgcc`（MinGW / 嵌入式 GCC） |
 | **`xforge`** | 零 Docker 跨平台构建编排 | 驱动 `xcompiler` + `xsysroot` 产出 **第 1、2 层**（含 `lipo` / `strip`） |
 | **`xsign`** | 纯 Rust 跨平台代码签名 | 贯通 **第 1–4 层** 的 Apple / Windows / Android / OpenHarmony 签名 |

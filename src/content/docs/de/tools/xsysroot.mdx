@@ -16,7 +16,7 @@ description: Zero-Docker-Ziel-Sysroot- & SDK-Manager für Linux, macOS, iOS, And
 | `xios` | iOS (Gerät & Simulator) | Unterstützt direktes `--from <iPhoneOS*.sdk>` oder Extraktion aus dem Xcode-SDK |
 | `xdroid` | Android (`arm64-v8a`, `armeabi-v7a`, `x86_64`) | Bündelt LLVM-Runtime-Bibliotheken pro ABI (~2,5 MiB) für problemloses Linken ohne Workarounds |
 | `xohos` | OpenHarmony (`aarch64`, `armv7`, `x86_64`) | Tier-2-Rust-Targets mit gebündelter LLVM-Runtime und Resource-Dir-Verdrahtung |
-| `xwin` *(Upstream)* | Windows MSVC | Arbeitet nahtlos mit [Jake-Shadle/xwin](https://github.com/Jake-Shadle/xwin) zusammen |
+| `xwindows` | Windows (`MSVC` & `MinGW/UCRT`) | Vereint MSVC CRT + Windows SDK (adaptiert von [xwin](https://github.com/Jake-Shadle/xwin)) & [llvm-mingw](https://github.com/mstorsjo/llvm-mingw) HTTP-`Range`-Sysroot |
 
 ## Schnelleinstieg
 

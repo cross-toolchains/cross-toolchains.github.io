@@ -16,7 +16,7 @@ description: Linux、macOS、iOS、Android、OpenHarmony向けのDocker不要な
 | `xios` | iOS（実機 & シミュレーター） | `--from <iPhoneOS*.sdk>` による直接指定やXcode SDKからの展開に対応 |
 | `xdroid` | Android（`arm64-v8a`, `armeabi-v7a`, `x86_64`） | ABIごとのLLVMランタイムライブラリ（約2.5 MiB）を同梱し、ワークアラウンドなしでリンク可能 |
 | `xohos` | OpenHarmony（`aarch64`, `armv7`, `x86_64`） | LLVMランタイム同梱＆resource-dir自動設定を備えたTier-2 Rustターゲット対応 |
-| `xwin` *（アップストリーム）* | Windows MSVC | [Jake-Shadle/xwin](https://github.com/Jake-Shadle/xwin) とシームレスに連携 |
+| `xwindows` | Windows（`MSVC` & `MinGW/UCRT`） | MSVC CRT + Windows SDK（[xwin](https://github.com/Jake-Shadle/xwin) ベース）と [llvm-mingw](https://github.com/mstorsjo/llvm-mingw) の HTTP `Range` sysroot を統合提供 |
 
 ## クイック使用例
 
