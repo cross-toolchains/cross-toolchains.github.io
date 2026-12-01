@@ -12,7 +12,7 @@ description: Zero-Docker target sysroot & SDK manager for Linux, macOS, iOS, And
 | Crate | Target Platform | Highlights |
 |---|---|---|
 | `xlinux` | Linux (`glibc` & `musl`) | Targets older glibc versions cleanly for broad binary compatibility |
-| `xmac` | macOS (`x86_64` & `aarch64`) | Extracts macOS SDK directly with Windows-safe symlink handling |
+| `xmac` | macOS (`x86_64` & `aarch64`) | Extracts macOS SDK directly (inspired by [Jarred-Sumner/xmac](https://github.com/Jarred-Sumner/xmac)) with Windows-safe symlink handling |
 | `xios` | iOS (device & simulator) | Supports direct `--from <iPhoneOS*.sdk>` or Xcode SDK extraction |
 | `xdroid` | Android (`arm64-v8a`, `armeabi-v7a`, `x86_64`) | Bundles per-ABI LLVM runtime libs (~2.5 MiB) for zero-hack linking |
 | `xohos` | OpenHarmony (`aarch64`, `armv7`, `x86_64`) | Tier-2 Rust targets with bundled LLVM runtime + resource-dir wiring |

@@ -12,7 +12,7 @@ description: Gestionnaire de sysroot et de SDK cible sans Docker pour Linux, mac
 | Crate | Plateforme cible | Points clés |
 |---|---|---|
 | `xlinux` | Linux (`glibc` et `musl`) | Cible proprement d'anciennes versions de glibc pour une large compatibilité binaire |
-| `xmac` | macOS (`x86_64` et `aarch64`) | Extrait directement le SDK macOS avec une gestion des liens symboliques compatible Windows |
+| `xmac` | macOS (`x86_64` et `aarch64`) | Extrait directement le SDK macOS (inspiré de [Jarred-Sumner/xmac](https://github.com/Jarred-Sumner/xmac)) avec une gestion des liens symboliques compatible Windows |
 | `xios` | iOS (appareil et simulateur) | Prend en charge `--from <iPhoneOS*.sdk>` directement ou l'extraction du SDK Xcode |
 | `xdroid` | Android (`arm64-v8a`, `armeabi-v7a`, `x86_64`) | Embarque les bibliothèques d'exécution LLVM par ABI (~2,5 Mio) pour une édition de liens sans bidouillage |
 | `xohos` | OpenHarmony (`aarch64`, `armv7`, `x86_64`) | Cibles Rust Tier-2 avec runtime LLVM embarqué et câblage automatique du `resource-dir` |
