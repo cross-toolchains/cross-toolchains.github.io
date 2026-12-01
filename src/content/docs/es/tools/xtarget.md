@@ -18,10 +18,26 @@ y mapéalas limpiamente a flags del compilador, valores `cfg` de Rust, identific
 
 ## 📦 Instalación
 
+### Desde binario
+
 ```sh
 cargo binstall xtarget
-# o desde el código fuente
+```
+
+### Desde archivo comprimido
+
+Descarga un archivo precompilado desde [Releases](https://github.com/cross-toolchains/xtarget/releases), o extráelo directamente:
+
+```sh
+curl -fsSL https://github.com/cross-toolchains/xtarget/releases/latest/download/xtarget-x86_64-unknown-linux-musl.tar.gz | tar -xz
+```
+
+### Desde el código fuente
+
+```sh
 cargo install xtarget --locked
+# o sin --locked
+cargo install xtarget
 ```
 
 ## 🚀 Uso

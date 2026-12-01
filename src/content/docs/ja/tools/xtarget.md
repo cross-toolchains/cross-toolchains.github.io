@@ -18,10 +18,26 @@ Rust、LLVM/Clang、GNU/GCC、Zig のターゲットトリプル（およびバ�
 
 ## 📦 インストール
 
+### バイナリからインストール
+
 ```sh
 cargo binstall xtarget
-# またはソースから
+```
+
+### tar アーカイブからインストール
+
+[Releases](https://github.com/cross-toolchains/xtarget/releases) からビルド済みアーカイブをダウンロードするか、直接展開します：
+
+```sh
+curl -fsSL https://github.com/cross-toolchains/xtarget/releases/latest/download/xtarget-x86_64-unknown-linux-musl.tar.gz | tar -xz
+```
+
+### ソースからインストール
+
+```sh
 cargo install xtarget --locked
+# または --locked なし
+cargo install xtarget
 ```
 
 ## 🚀 使い方

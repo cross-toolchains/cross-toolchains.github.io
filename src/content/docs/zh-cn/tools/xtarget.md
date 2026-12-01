@@ -18,10 +18,26 @@ editUrl: "https://github.com/cross-toolchains/xtarget/edit/main/README.md"
 
 ## 📦 安装
 
+### 二进制安装
+
 ```sh
 cargo binstall xtarget
-# 或从源码安装
+```
+
+### 从压缩包安装
+
+从 [Releases](https://github.com/cross-toolchains/xtarget/releases) 下载预编译归档，或直接解压：
+
+```sh
+curl -fsSL https://github.com/cross-toolchains/xtarget/releases/latest/download/xtarget-x86_64-unknown-linux-musl.tar.gz | tar -xz
+```
+
+### 从源码安装
+
+```sh
 cargo install xtarget --locked
+# 或不带 --locked
+cargo install xtarget
 ```
 
 ## 🚀 用法

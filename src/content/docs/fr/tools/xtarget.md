@@ -18,10 +18,26 @@ et mappez-les proprement vers les options de compilateur, les valeurs `cfg` de R
 
 ## 📦 Installation
 
+### Depuis un binaire
+
 ```sh
 cargo binstall xtarget
-# ou depuis les sources
+```
+
+### Depuis une archive
+
+Téléchargez une archive précompilée depuis [Releases](https://github.com/cross-toolchains/xtarget/releases), ou extrayez-la directement :
+
+```sh
+curl -fsSL https://github.com/cross-toolchains/xtarget/releases/latest/download/xtarget-x86_64-unknown-linux-musl.tar.gz | tar -xz
+```
+
+### Depuis les sources
+
+```sh
 cargo install xtarget --locked
+# ou sans --locked
+cargo install xtarget
 ```
 
 ## 🚀 Utilisation

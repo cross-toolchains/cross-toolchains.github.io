@@ -18,10 +18,26 @@ und bildet sie sauber auf Compiler-Flags, Rust-`cfg`-Werte, OS-/SDK-Bezeichner s
 
 ## 📦 Installation
 
+### Als Binärdatei
+
 ```sh
 cargo binstall xtarget
-# oder aus dem Quellcode
+```
+
+### Aus dem Tarball
+
+Laden Sie ein vorkompiliertes Archiv von [Releases](https://github.com/cross-toolchains/xtarget/releases) herunter oder entpacken Sie es direkt:
+
+```sh
+curl -fsSL https://github.com/cross-toolchains/xtarget/releases/latest/download/xtarget-x86_64-unknown-linux-musl.tar.gz | tar -xz
+```
+
+### Aus dem Quellcode
+
+```sh
 cargo install xtarget --locked
+# oder ohne --locked
+cargo install xtarget
 ```
 
 ## 🚀 Verwendung
