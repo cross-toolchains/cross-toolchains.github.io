@@ -52,6 +52,14 @@ export default defineConfig({
 				Footer: './src/components/Footer.astro',
 			},
 			customCss: ['./src/styles/custom.css'],
+			expressiveCode: {
+				defaultProps: {
+					frame: 'none',
+				},
+				styleOverrides: {
+					borderRadius: '0.5rem',
+				},
+			},
 			social: [
 				{
 					icon: 'github',
@@ -125,7 +133,7 @@ export default defineConfig({
 									ja: '基盤',
 									de: 'Grundlagen',
 								},
-								collapsed: true,
+								collapsed: false,
 								items: [
 									{
 										label: 'xtarget',
@@ -186,26 +194,19 @@ export default defineConfig({
 										slug: 'tools/xgcc',
 									},
 									{
-										label: 'Target Matrix',
-										translations: {
-											'zh-CN': '目标支持矩阵',
-											ja: 'ターゲット対応表',
-											de: 'Ziel-Matrix',
-											fr: 'Matrice des cibles',
-											es: 'Matriz de destinos',
-										},
-										slug: 'tools/target-matrix',
-									},
-									{
 										label: 'llvm-slim',
 										slug: 'tools/llvm-slim',
+									},
+									{
+										label: 'target-matrix',
+										slug: 'tools/target-matrix',
 									},
 								],
 							},
 							{
 								label: 'Pipeline',
 								translations: { 'zh-CN': '构建与打包管线' },
-								collapsed: true,
+								collapsed: false,
 								items: [
 									{
 										label: 'xforge, xsign, xbundle & xross',
